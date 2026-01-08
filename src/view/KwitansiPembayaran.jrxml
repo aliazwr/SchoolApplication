@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="KwitansiPembayaran" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c368610e-5bee-4e75-8f1e-ecda64380534">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="47"/>
+	<property name="ireport.y" value="451"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Data Base Saya"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50" isBold="false"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Times New Roman" fontSize="18" isBold="false"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14" isBold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#F0EFEF"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="PieChartDataset" uuid="21b70311-b650-4678-a39c-887917366bf0"/>
+	<parameter name="ID_TRANSAKSI" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+    s.NAMA AS NAMA_SISWA,
+    s.KELAS,
+    t.BULAN,
+    t.TAHUN,
+    t.TAGIHAN,
+    t.TERBILANG,
+    t.STATUS_PEMBAYARAN,
+    t.TANGGAL_INPUT,
+    t.BAYAR
+FROM transaksi t
+JOIN siswa s ON t.NIK = s.NIK
+WHERE t.ID_TRANSAKSI = $P{ID_TRANSAKSI}]]>
+	</queryString>
+	<field name="NAMA_SISWA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NAMA"/>
+		<property name="com.jaspersoft.studio.field.label" value="NAMA_SISWA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="siswa"/>
+	</field>
+	<field name="KELAS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="KELAS"/>
+		<property name="com.jaspersoft.studio.field.label" value="KELAS"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="siswa"/>
+	</field>
+	<field name="BULAN" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="BULAN"/>
+		<property name="com.jaspersoft.studio.field.label" value="BULAN"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="TAHUN" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="TAHUN"/>
+		<property name="com.jaspersoft.studio.field.label" value="TAHUN"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="TAGIHAN" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="TAGIHAN"/>
+		<property name="com.jaspersoft.studio.field.label" value="TAGIHAN"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="TERBILANG" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TERBILANG"/>
+		<property name="com.jaspersoft.studio.field.label" value="TERBILANG"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="STATUS_PEMBAYARAN" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="STATUS_PEMBAYARAN"/>
+		<property name="com.jaspersoft.studio.field.label" value="STATUS_PEMBAYARAN"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="TANGGAL_INPUT" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="TANGGAL_INPUT"/>
+		<property name="com.jaspersoft.studio.field.label" value="TANGGAL_INPUT"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<field name="BAYAR" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="BAYAR"/>
+		<property name="com.jaspersoft.studio.field.label" value="BAYAR"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="490" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="-10" width="822" height="60" forecolor="#006699" backcolor="#006699" uuid="83f5e806-cc04-4161-87a9-07633f604bc1"/>
+				<staticText>
+					<reportElement x="492" y="10" width="320" height="40" forecolor="#FAF5F5" uuid="e1e9adee-1e62-4493-8d41-810d234fd045"/>
+					<textElement textAlignment="Right">
+						<font size="30"/>
+					</textElement>
+					<text><![CDATA[Kwitansi Pembayaran]]></text>
+				</staticText>
+			</frame>
+			<textField>
+				<reportElement x="700" y="130" width="100" height="23" uuid="ddedf1fc-8806-45b5-9dd1-f067d47eaaca"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TANGGAL_INPUT}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="145" y="80" width="170" height="21" uuid="dc9bd984-76d3-41a9-aa4c-dfdd8cd2ecf2"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kec.Pondo Gede]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="145" y="105" width="170" height="20" uuid="790d36dc-78af-467c-b1bb-900d0e9a5f08"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kota Bekasi, Jawa Barat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="145" y="128" width="170" height="20" uuid="c64b1ae7-86bc-4fd4-abc9-6ffa29e75366"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tel. 0812-1029-9876]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="145" y="150" width="195" height="20" uuid="e2db5404-f4a2-4cd3-b6fb-2dd160244d43"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[tkikartinialhusna@gmail.com]]></text>
+			</staticText>
+			<line>
+				<reportElement x="580" y="75" width="100" height="1" uuid="f119a8c8-d90f-4207-b925-d8013e9a2334"/>
+			</line>
+			<staticText>
+				<reportElement x="580" y="120" width="100" height="20" uuid="efd085ec-ffff-4051-97fb-8c5104e97b5c"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="580" y="140" width="100" height="15" uuid="22a987c9-678e-4fc8-bb7b-8d3d149bab24"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Number]]></text>
+			</staticText>
+			<line>
+				<reportElement x="580" y="134" width="100" height="1" uuid="9b2814d7-3d82-4f90-bc36-8df616f53e4d"/>
+			</line>
+			<staticText>
+				<reportElement x="690" y="128" width="10" height="27" uuid="2c1333cd-c3ed-4659-b9a9-34189a9653a2"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="140" y="210" width="20" height="20" uuid="6cfb963d-66ca-4c2c-a6fb-d54cf25df58e"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="237" width="100" height="20" uuid="2ed69fad-97dd-46ef-bd8a-6c82f9ac8b3b"/>
+				<text><![CDATA[Sejumlah uang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="15" y="260" width="100" height="19" uuid="31b2b9d9-2ceb-42cc-9232-cc53473f23b2"/>
+				<text><![CDATA[Amount Recieved]]></text>
+			</staticText>
+			<line>
+				<reportElement x="16" y="257" width="105" height="1" uuid="c99ee38e-b846-46e3-b4db-9f75e5da6a90"/>
+			</line>
+			<staticText>
+				<reportElement x="16" y="200" width="105" height="20" uuid="ac4b6467-e623-4c05-baad-ae1fe411db02"/>
+				<text><![CDATA[Telah terima dari]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="220" width="105" height="20" uuid="a2578f68-024c-44da-aaef-debeaf6f3aa9"/>
+				<text><![CDATA[Received From]]></text>
+			</staticText>
+			<line>
+				<reportElement x="13" y="220" width="105" height="1" uuid="2eb0fc84-95d7-4d30-acde-0b2765dc9d37"/>
+			</line>
+			<textField>
+				<reportElement x="180" y="210" width="200" height="20" uuid="809678c6-b4de-4d3d-9023-58a3e3434b30"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NAMA_SISWA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="140" y="247" width="21" height="20" uuid="af03a1bd-fa77-49b1-bc8c-5ea84c7eb6bd"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="18" y="360" width="165" height="31" uuid="d1e24bb4-1409-4893-a1ef-a47e4f0c8457"/>
+				<textElement textAlignment="Center">
+					<font size="25" isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BAYAR}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="289" width="100" height="29" uuid="455bdc05-13b8-45d7-a9c8-3f77ce10283f"/>
+				<text><![CDATA[Status Pembayaran]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="186" width="800" height="1" uuid="55e8121d-c851-46e6-a4e6-41296f1f73c4"/>
+			</line>
+			<line>
+				<reportElement x="0" y="186" width="1" height="299" uuid="2ddf6293-10de-43e9-8cdb-d59e61a350b5"/>
+			</line>
+			<line>
+				<reportElement x="15" y="309" width="106" height="1" uuid="d160848d-031f-4d08-8645-7b2b4b1231de"/>
+			</line>
+			<textField>
+				<reportElement x="180" y="300" width="200" height="20" uuid="078b5ca3-34ff-46a6-9dd9-46963b6db879"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{STATUS_PEMBAYARAN}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="310" width="100" height="19" uuid="589c0f5a-8cbb-4100-b324-742a9d57bace"/>
+				<text><![CDATA[Payment Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="580" y="55" width="100" height="15" uuid="841df8ad-c5d9-4d8c-91c4-6900ccd7aa4e"/>
+				<textElement>
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[         KWITANSI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="580" y="75" width="100" height="14" uuid="546adb2a-f957-443d-8f08-e28299f961c8"/>
+				<textElement textAlignment="Left">
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[         RECEIPT]]></text>
+			</staticText>
+			<line>
+				<reportElement x="800" y="187" width="1" height="297" uuid="7269d3ba-c6f5-4d24-91a0-3017a274a7d8"/>
+			</line>
+			<staticText>
+				<reportElement x="139" y="299" width="21" height="20" uuid="18f85a70-d522-4c48-9166-5824cc449638"/>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<image>
+				<reportElement x="15" y="60" width="118" height="110" uuid="626356cb-fe9a-4a9e-8197-8199e2058696"/>
+				<imageExpression><![CDATA["/Users/aliazwar/Downloads/WhatsApp Image 2025-10-13 at 16.29.58.jpeg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="145" y="60" width="170" height="20" uuid="1482543b-1806-477d-8fc3-da269810bdaa"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Jl.Gamprit II ujung No.81 08/014]]></text>
+			</staticText>
+			<line>
+				<reportElement x="18" y="355" width="165" height="1" uuid="1ad386a6-365f-47d7-a280-30e397883979"/>
+			</line>
+			<line>
+				<reportElement x="1" y="485" width="800" height="1" uuid="3daa8374-3889-43da-b9d9-969d66c84280"/>
+			</line>
+			<line>
+				<reportElement x="18" y="365" width="165" height="1" uuid="ea0a323d-6363-4145-81c2-c00e4235da6c"/>
+			</line>
+			<line>
+				<reportElement x="18" y="375" width="165" height="1" uuid="6e5d5100-4f5f-4199-89b9-7f66452a1f40"/>
+			</line>
+			<line>
+				<reportElement x="18" y="385" width="165" height="1" uuid="4601161b-dac4-4fce-9eb9-837be654b2f2"/>
+			</line>
+			<line>
+				<reportElement x="18" y="395" width="165" height="1" uuid="a2982c94-5d36-4a4c-b0e1-e1528fc1892e"/>
+			</line>
+			<textField>
+				<reportElement x="181" y="250" width="199" height="17" uuid="7de5f68a-a51e-4956-997f-a2a672cba3f9"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TERBILANG}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="602" y="375" width="200" height="13" uuid="532e8f4a-363f-4604-8535-916504d6ec21"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bekasi, " + new java.text.SimpleDateFormat("EEEE dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="620" y="464" width="130" height="20" uuid="eeb2e5e6-3705-4c24-a9f6-0db5e10e7459"/>
+				<text><![CDATA[Siska Darmayantie S. Sos.I]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="640" y="391" width="80" height="18" uuid="88b2f29f-dc5a-4ad5-b899-0a96f412a876"/>
+				<text><![CDATA[Kepala Sekolah]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="29" splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="60" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

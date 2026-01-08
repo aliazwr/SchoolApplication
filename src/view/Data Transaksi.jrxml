@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Data Transaksi" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d4a1d5eb-82dd-412f-a620-202e4bdf9dba">
+	<property name="template.engine" value="tabular_template"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Data Base Saya"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+			<topPen lineWidth="1.0" lineColor="#000000"/>
+			<leftPen lineWidth="1.0" lineColor="#000000"/>
+			<bottomPen lineWidth="1.0" lineColor="#000000"/>
+			<rightPen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TH" mode="Transparent" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Transparent" forecolor="#B89F7D" backcolor="#70A9C6">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Transparent" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="tableDataset" uuid="25dd71db-8bed-4ccc-9935-5601547b2a21">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Data Base Saya"/>
+		<queryString language="SQL">
+			<![CDATA[select * from transaksi]]>
+		</queryString>
+		<field name="ID_TRANSAKSI" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="ID_TRANSAKSI"/>
+			<property name="com.jaspersoft.studio.field.label" value="ID_TRANSAKSI"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+		<field name="BULAN" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="BULAN"/>
+			<property name="com.jaspersoft.studio.field.label" value="BULAN"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+		<field name="TAHUN" class="java.sql.Date">
+			<property name="com.jaspersoft.studio.field.name" value="TAHUN"/>
+			<property name="com.jaspersoft.studio.field.label" value="TAHUN"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+		<field name="BAYAR" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="BAYAR"/>
+			<property name="com.jaspersoft.studio.field.label" value="BAYAR"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+		<field name="TANGGAL_INPUT" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="TANGGAL_INPUT"/>
+			<property name="com.jaspersoft.studio.field.label" value="TANGGAL_INPUT"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+		<field name="NIK" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NIK"/>
+			<property name="com.jaspersoft.studio.field.label" value="NIK"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="transaksi"/>
+		</field>
+	</subDataset>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<title>
+		<band height="305">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="-20" width="595" height="104" backcolor="#006699" uuid="6321f5e3-86eb-444f-acc1-8daaaa0d6c60"/>
+				<image>
+					<reportElement x="0" y="0" width="112" height="104" uuid="317eaf6b-d0f2-443e-8cda-a155b3e899b4"/>
+					<imageExpression><![CDATA["/Users/aliazwar/Downloads/WhatsApp Image 2025-10-13 at 16.29.58.jpeg"]]></imageExpression>
+				</image>
+				<staticText>
+					<reportElement x="110" y="0" width="170" height="20" forecolor="#FFFCFC" uuid="3811e851-c4c3-417f-807d-e1ca3a3bf067"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Jl.Gamprit II ujung No.81 08/014]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="20" width="170" height="21" forecolor="#FFFCFC" uuid="a7503df6-1cd0-4232-ba66-4569a77899d8"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kec.Pondo Gede]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="42" width="170" height="20" forecolor="#FFFCFC" uuid="372c11a5-78b6-4e97-98cd-e831893e40b1"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kota Bekasi, Jawa Barat]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="64" width="170" height="20" forecolor="#FFFCFC" uuid="f23f1a49-5cd4-4f83-b7fc-cf72c52ba395"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tel. 0812-1029-9876]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="84" width="195" height="20" forecolor="#FFFCFC" uuid="4869f7cb-15ed-43e5-bb4b-4e91e8eadf79"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[tkikartinialhusna@gmail.com]]></text>
+				</staticText>
+			</frame>
+			<componentElement>
+				<reportElement x="0" y="130" width="555" height="160" uuid="e6452f72-469f-4772-bc50-9379df61252e">
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="tableDataset" uuid="803141e7-b630-4469-8901-c4768f095776">
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="90" uuid="c49f8f9c-d822-4256-86a7-98ba32036ba0">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="8cfe8874-aa35-42d7-b307-eb014f83506a"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[ID 
+TRANSAKSI]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="5113a019-1a47-4423-a930-0051be2f3e9e"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{ID_TRANSAKSI}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="7fdc74f2-c512-401e-8361-599ac97615ce">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="d27cf012-1068-4b67-8cfd-fe81cd69c9b5"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[BULAN]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="2488b309-6788-406d-bd9d-9c50625d2d2c"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{BULAN}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="3e9779ec-2541-4e83-9721-cafdcca64508">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="1660c398-4633-4ce0-8fff-5227677c8ebb"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[TAHUN]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="ab1d3557-7cdd-484a-af4b-6b6f2ab9c114"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TAHUN}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="c3bcbb0a-fdf1-40bb-a8c2-aa96ca3ac201">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="cbef5cb9-5fdb-41b8-829c-a2e129b95387"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[BAYAR]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="80b879b3-d25c-48be-9cda-64f1cfcd2c87"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{BAYAR}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="c94c2e30-675d-43b5-b256-3ef7f5a99883">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="c2f35773-ea46-421e-8cff-619bf15c7557"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[TANGGAL 
+INPUT]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="a6e73e2a-754c-45fb-abbd-057172be8584"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TANGGAL_INPUT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="e8534ff9-5047-44a8-9adc-5c520f5f7bf8">
+						<jr:tableHeader style="Table_TH" height="30">
+							<staticText>
+								<reportElement mode="Transparent" x="0" y="0" width="90" height="30" forecolor="#006699" backcolor="#E6E6E6" uuid="91dc7256-72a0-4ae5-a748-64b28183eb5e"/>
+								<textElement textAlignment="Center">
+									<font size="9" isBold="true"/>
+								</textElement>
+								<text><![CDATA[NIK]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:tableFooter style="Table_TH" height="30"/>
+						<jr:columnHeader style="Table_CH" height="30"/>
+						<jr:columnFooter style="Table_CH" height="30"/>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement key="" x="0" y="0" width="90" height="30" uuid="5ba41341-b896-4c22-9548-6c2f9867eb7b"/>
+								<box leftPadding="2"/>
+								<textElement>
+									<font fontName="Arial" size="9" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{NIK}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<staticText>
+				<reportElement x="0" y="88" width="210" height="20" uuid="c27651b5-31a7-4790-bae9-f57e3a03a699"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN DATA TRANSAKSI]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="10"/>
+	</pageHeader>
+	<pageFooter>
+		<band height="409">
+			<textField>
+				<reportElement x="380" y="10" width="200" height="13" uuid="9f90dd1a-7fda-443e-8335-54480a446528"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bekasi, " + new java.text.SimpleDateFormat("EEEE dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="400" y="120" width="130" height="20" uuid="3daa2dfb-40e3-40f5-aa3e-df26346d3c2b"/>
+				<text><![CDATA[Siska Darmayantie S. Sos.I]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="420" y="23" width="80" height="18" uuid="adfc6024-74f5-4559-b49d-559ce5a72d73"/>
+				<text><![CDATA[Kepala Sekolah]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="26" splitType="Stretch">
+			<property name="local_mesure_unitheight" value="pixel"/>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Data Presensi" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="eb96004d-84da-42b0-9e3e-e9a575561ac0">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Data Base Saya"/>
+	<parameter name="kelas_param" class="java.lang.String"/>
+	<parameter name="tipe_param" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    p.NIK,
+    p.NAMA,
+    k.NAMA_KELAS AS KELAS,
+    p.TANGGAL,
+    p.HADIR,
+    p.TIDAK_HADIR,
+    p.IZIN,
+    p.SAKIT
+FROM presensi p
+LEFT JOIN kelas k ON p.KELAS = k.ID_KELAS
+WHERE
+    p.TIPE = $P{tipe_param}
+    AND ($P{kelas_param} = '-' OR k.NAMA_KELAS = $P{kelas_param})
+ORDER BY
+    k.NAMA_KELAS, p.NAMA
+]]>
+	</queryString>
+	<field name="NIK" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="NIK"/>
+		<property name="com.jaspersoft.studio.field.label" value="NIK"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="NAMA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NAMA"/>
+		<property name="com.jaspersoft.studio.field.label" value="NAMA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="KELAS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NAMA_KELAS"/>
+		<property name="com.jaspersoft.studio.field.label" value="KELAS"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="kelas"/>
+	</field>
+	<field name="TANGGAL" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="TANGGAL"/>
+		<property name="com.jaspersoft.studio.field.label" value="TANGGAL"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="HADIR" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="HADIR"/>
+		<property name="com.jaspersoft.studio.field.label" value="HADIR"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="TIDAK_HADIR" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="TIDAK_HADIR"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIDAK_HADIR"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="IZIN" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="IZIN"/>
+		<property name="com.jaspersoft.studio.field.label" value="IZIN"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<field name="SAKIT" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="SAKIT"/>
+		<property name="com.jaspersoft.studio.field.label" value="SAKIT"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="presensi"/>
+	</field>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="84">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="-20" width="595" height="104" backcolor="#006699" uuid="f45af95f-e439-4f01-8d54-ab290ea87a2b"/>
+				<image>
+					<reportElement x="0" y="0" width="112" height="104" uuid="8328a10e-569f-4721-a531-feb8e49856c7"/>
+					<imageExpression><![CDATA["/Users/aliazwar/Downloads/WhatsApp Image 2025-10-13 at 16.29.58.jpeg"]]></imageExpression>
+				</image>
+				<staticText>
+					<reportElement x="110" y="0" width="170" height="20" forecolor="#FFFCFC" uuid="899f1669-2348-4c9f-b178-f5753d4cc9b4"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Jl.Gamprit II ujung No.81 08/014]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="20" width="170" height="21" forecolor="#FFFCFC" uuid="b6266c48-50f0-45c9-a1e3-8f8e99359042"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kec.Pondo Gede]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="42" width="170" height="20" forecolor="#FFFCFC" uuid="de7b02b3-ef80-437f-9af0-805d5ccc9ead"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kota Bekasi, Jawa Barat]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="64" width="170" height="20" forecolor="#FFFCFC" uuid="7bd265bf-12e1-48d0-88f4-24205070ee23"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tel. 0812-1029-9876]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="84" width="195" height="20" forecolor="#FFFCFC" uuid="0148ff79-4215-4dca-902e-d910325b9d86"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[tkikartinialhusna@gmail.com]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="31">
+			<staticText>
+				<reportElement x="0" y="10" width="210" height="20" uuid="5ab01716-2ff2-4712-a6d8-7dc94d8f21f0"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN DATA PRESENSI]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="21">
+			<line>
+				<reportElement x="-20" y="20" width="595" height="1" forecolor="#666666" uuid="e805d018-57de-49ae-9e61-e5d7336969eb"/>
+			</line>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="4" width="80" height="14" forecolor="#006699" backcolor="#FFFFFF" uuid="8faad933-3a9d-4990-ba68-a4aa5d7348bf">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="454f0898-5ec6-44c3-a025-7bb0a2a039c8"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="90" y="4" width="100" height="14" forecolor="#006699" backcolor="#FFFFFF" uuid="e7f4b61f-931e-45a5-92ab-1fd0f6699b74">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6bcc96d-c89f-40f4-92fd-17849199ee75"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NAMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="290" y="4" width="60" height="12" forecolor="#006699" backcolor="#FFFFFF" uuid="8c623978-d197-4646-a2fd-f9c8b08d05f4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1032ee3e-0d3a-4e8c-9333-20cd5b21d666"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[KELAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="360" y="4" width="40" height="12" forecolor="#006699" backcolor="#FFFFFF" uuid="1c134066-d4ae-49b2-811b-df1925d80e54">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="84f88894-bbb7-4eb5-abf2-c46b78e396e1"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[HADIR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="410" y="0" width="45" height="19" forecolor="#006699" backcolor="#FFFFFF" uuid="000b8ad7-973f-49f5-9b7a-1ac0c80a5104">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37cdc2a0-1e59-497b-81d5-f75e22266445"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TIDAK 
+HADIR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="460" y="3" width="40" height="14" forecolor="#006699" backcolor="#FFFFFF" uuid="04835870-a5f7-40d4-9f22-2d3258a5a4dd">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="18bd8a34-5e05-46f6-b268-c4a5562f7058"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[IZIN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="511" y="3" width="44" height="16" forecolor="#006699" backcolor="#FFFFFF" uuid="c34a5655-19cd-4449-9d46-a42c9f41326b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf2801e9-f9a0-4942-9101-731f6b182c8a"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SAKIT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="210" y="4" width="70" height="14" forecolor="#006699" backcolor="#FFFFFF" uuid="b4c001b3-f829-4617-85f8-c281975eef3c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6bcc96d-c89f-40f4-92fd-17849199ee75"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TANGGAL]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="28">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="-20" y="19" width="595" height="1" uuid="2f14adf0-cd58-4817-9138-527558552c57"/>
+			</line>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="80" height="20" uuid="ed746051-a747-4f30-9721-bbbfe8734580">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="454f0898-5ec6-44c3-a025-7bb0a2a039c8"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NIK}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="90" y="0" width="100" height="20" uuid="07b30136-fce7-44c7-bcb0-8f699c6ce376">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b6bcc96d-c89f-40f4-92fd-17849199ee75"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NAMA}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="290" y="-2" width="60" height="20" uuid="21d5e367-e203-4063-9144-5efabefda0c7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1032ee3e-0d3a-4e8c-9333-20cd5b21d666"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{KELAS} ]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="360" y="-2" width="40" height="20" uuid="fbb692a0-57b6-4aad-9857-d968dfbbf7a0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="84f88894-bbb7-4eb5-abf2-c46b78e396e1"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{HADIR} ? "✔" : "✘"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="410" y="-2" width="44" height="20" uuid="dcecb6cf-c088-4d05-b6a1-a7165c645211">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37cdc2a0-1e59-497b-81d5-f75e22266445"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TIDAK_HADIR} ? "✔" : "✘"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="460" y="0" width="40" height="20" uuid="365387e3-15f5-4a80-ba07-9847bd733f30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="18bd8a34-5e05-46f6-b268-c4a5562f7058"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{IZIN} ? "✔" : "✘"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="511" y="0" width="44" height="20" uuid="b00e7205-1eaa-4b70-bc16-67093fb77de0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf2801e9-f9a0-4942-9101-731f6b182c8a"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SAKIT} ? "✔" : "✘"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="210" y="-2" width="60" height="20" uuid="7b68bf3d-9c15-45fe-b11e-c7b07ddd21f7"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TANGGAL}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<pageFooter>
+		<band height="126">
+			<textField>
+				<reportElement x="380" y="0" width="200" height="13" uuid="b991c863-7dd0-4340-9613-baf122346903"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bekasi, " + new java.text.SimpleDateFormat("EEEE dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="20" width="80" height="18" uuid="b91eb146-6790-48ca-b80f-1ef679ac3142"/>
+				<text><![CDATA[Kepala Sekolah]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="100" width="130" height="20" uuid="ba4e015e-6709-4d40-9ada-29d6bd7184e4"/>
+				<text><![CDATA[Siska Darmayantie S. Sos.I]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>
